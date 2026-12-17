@@ -1,6 +1,6 @@
 # Dijital İkiz – Sanal Pompa Fabrikası
 
-Bir pompa fabrikasının tarayıcıda çalışan, canlı ve tamamen sentetik veriyle beslenen dijital ikizi. Beş alan ve 15 hattan oluşan fabrikanın makineleri, sahadan geliyormuş gibi MQTT'ye veri yayınlar. Üretim, kalite, iş sağlığı ve güvenliği, bakım, enerji ve bina yönetimi aynı dünyadan beslenen ayrı ekranlarda izlenir.
+Bir pompa fabrikasının tarayıcıda çalışan, canlı ve tamamen sentetik veriyle beslenen dijital ikizi. Beş alan ve 15 hattan oluşan fabrikanın makineleri, sahadan geliyormuş gibi MQTT'ye veri yayınlar. Üretim, kalite, iş sağlığı ve güvenliği, bakım, enerji, bina yönetimi, depo, iç lojistik, sevkiyat, tedarik ve müşteri siparişleri aynı dünyadan beslenen ayrı ekranlarda izlenir.
 
 ![3D fabrika](ekranlar/fabrika.png)
 
@@ -8,12 +8,12 @@ Bir pompa fabrikasının tarayıcıda çalışan, canlı ve tamamen sentetik ver
 
 ## Temel fikir: tek dünya, tutarlı veri
 
-Tüm modüller aynı tohumlu olay akışından beslenir, bu yüzden ekranlar birbirini doğrular. Bir makine arızalandığında sırasıyla şunlar görülür: titreşim ve güç değişir, alarm düşer, bakım iş emri açılır, ara stok erir, aşağı hat aç kalır, kameralar ve kalite ekranları da aynı olayı görür. Arayüz makinenin gerçek durumunu değil sensörün ölçtüğünü görür; gürültü, kayma, donma ve eksik paket bu yüzden vardır.
+Tüm modüller aynı tohumlu olay akışından beslenir, bu yüzden ekranlar birbirini doğrular. Bir makine arızalandığında sırasıyla şunlar görülür: titreşim ve güç değişir, alarm düşer, bakım iş emri açılır, ara stok erir, aşağı hat aç kalır, kameralar ve kalite ekranları da aynı olayı görür. Ticaret tarafında da zincir aynıdır: hammadde stoğu emniyet seviyesinin altına inince satın alma siparişi açılır, tedarikçinin tırı kantardan geçip rampaya yanaşır, depoya kabul edilir; stok biterse ilgili makineler kendiliğinden durur, mamul ise paletlenip müşteri siparişine ayrılır ve irsaliyeyle çıkar. Arayüz makinenin gerçek durumunu değil sensörün ölçtüğünü görür; gürültü, kayma, donma ve eksik paket bu yüzden vardır.
 
 ```
 Fabrika simülatörü (SimPy) ─► Sanal saha (Modbus PLC'ler, uç ağ geçidi) ─► MQTT (ISA-95 / UNS)
                                                                               │
-        Bakım · Kalite · Tesis · Kamera/güvenlik · Platform servisleri ◄──────┤
+  Bakım · Kalite · Tesis · Lojistik · Kamera/güvenlik · Platform servisleri ◄─┤
                                                                               ▼
                                                         Sunucu (ASP.NET Core) ─► Tarayıcı (Three.js)
 ```
@@ -28,7 +28,10 @@ Fabrika simülatörü (SimPy) ─► Sanal saha (Modbus PLC'ler, uç ağ geçidi
 - **32 sanal kamera:** Kameralar 3D sahneyi kendi bakış açısından görüntüler. Algılayıcı güven skoru üretir, ıskalar ve yanlış alarm verir.
 - **17 tesis ve 13 tesisat katmanı:** Elektrik, basınçlı hava, su, doğalgaz, havalandırma, yangın, ağ ve daha fazlası 3D sahnede açılıp kapanır.
 - **Akıcı 3D:** Yüzlerce nesne tip başına tek bir InstancedMesh ile çizilir; tümleşik ekran kartında bile akıcı çalışır.
-- **Roller ve denetim izi:** Yetkiler sunucuda denetlenir, her komut denetim zincirine yazılır.
+- **Depodan müşteriye zincir:** Depo (WMS), iç lojistik filosu, sevkiyat ve kantar, tedarik ve MRP, müşteri siparişi ve çizelgeleme tek akışta bağlıdır. Stok bitince üretim durur, sevkiyat gecikince sipariş riski artar.
+- **Çizelgeleme:** Açık siparişler üç montaj hattına dağıtılır; sürükle-bırak Gantt, optimizasyon, "Uygula" ve geri alma vardır.
+- **88 alarm kuralı, 24 senaryo:** ISA-18.2 uyumlu alarm yönetimi. Senaryo enjektörüyle darboğazda arıza, gaz sızıntısı, yangın, tahliye tatbikatı, çit ihlali, kötü döküm lotu, tedarikçi gecikmesi, talep patlaması, kantar kayması gibi olaylar tetiklenir ve iptalde geri alınır.
+- **Roller ve denetim izi:** Yetkiler sunucuda denetlenir, her komut denetim zincirine yazılır. Görevler ayrılığı vardır: satın alma siparişini açan kişi onaylayamaz, iş iznini isteyen kişi onaylayamaz.
 
 ## Ekranlar
 
@@ -66,6 +69,16 @@ Bakım iş emirleri ve yedek parça stoğu, elektrik tek hat şeması ve güç k
 ![Bina yönetimi](ekranlar/bms.png)
 ![Çevre ve sürdürülebilirlik](ekranlar/cevre.png)
 
+### Depo, iç lojistik ve sevkiyat
+- **Depo (WMS):** Malzeme bazında serbest stok, emniyet seviyesi, kapsama günü ve günlük tüketim. Lot izleme (FIFO/FEFO, raf ömrü, karantina), raf haritası, döngüsel sayım ve sayım farkı düzeltme, stok hareketleri, mamul paletleri.
+- **İç lojistik filosu:** 3 forklift ve 4 AGV. En yakın boşta araca görev atama, batarya ve şarj yönetimi, öncelikli (acil) görev, trafik ısı haritası, çarpışmaya yakın olaylar (araç–yaya, araç–araç).
+- **Sevkiyat ve kantar:** Gelen ve giden tırlar için randevu ve rampa atama, kantarda brüt–dara–net tartım ve beyanla karşılaştırma, aşırı yük ve kalibrasyon kayması, bekleme ücreti, irsaliye.
+
+### Tedarik, sipariş ve planlama
+- **Tedarik ve satın alma:** MRP ihtiyaç planı ve kapsama riski, satın alma siparişleri (belirli tutarın üzerinde onay, süresi dolunca otomatik yükselme, acil sipariş), tedarikçi puan kartı (zamanında teslim, kalite ppm, ödeme vadesi). Gelen kontrolde ppm'e göre lot reddi.
+- **Sipariş ve müşteri:** Müşteri segmentleri, kredi limiti ve onayı, teslim sözü, OTIF, ciro. Stoktan tahsis ve sevk; sipariş ilerlemesi üretimden canlı beslenir.
+- **Planlama ve çizelgeleme:** Kalan işler montaj hatlarına dizilir; hedef, segment ağırlıklı gecikmeyi en aza indirmektir. Çizelge kurgusal günlerle gösterilir, elle değiştirilebilir ve uygulanınca siparişlerin üretim sırasını belirler.
+
 ### SCADA, alarm ve platform
 Klasik HMI mimikleri ve sanal PLC etiketleri, ISA-18.2 uyumlu alarm yönetimi, senaryo enjektörü, MQTT veri ağacı ve geçmiş, denetim izi ve kullanıcılar.
 
@@ -80,7 +93,7 @@ Klasik HMI mimikleri ve sanal PLC etiketleri, ISA-18.2 uyumlu alarm yönetimi, s
 
 | Katman | Kullanılanlar |
 |---|---|
-| Simülasyon | Python, SimPy, pymodbus |
+| Simülasyon | Python, SimPy, pymodbus, sqlite (geçmiş ve alarm kaydı) |
 | Mesajlaşma | MQTT (MQTTnet gömülü aracı, mqtt.js), ISA-95 / Unified Namespace konu yapısı |
 | Sunucu | ASP.NET Core, SQLite geçmiş kaydı |
 | Arayüz | Three.js, düz JavaScript modülleri |
@@ -89,7 +102,7 @@ Kullanılan her bileşen açık kaynaktır ve ücretsizdir; Docker ya da ayrı b
 
 ## Test
 
-Simülatör tarafında 123 otomatik test vardır. Fabrikanın ağ simülasyonu, parça korunumu, tahmin motoru, kestirimci bakım ve kalite hesapları testlerle doğrulanır.
+Simülatör tarafında 137 otomatik test vardır. Fabrikanın ağ simülasyonu, parça korunumu, tahmin motoru, kestirimci bakım, kalite hesapları, güvenlik ve tesis çekirdekleri ile depo, sevkiyat, tedarik, sipariş ve planlama mantığı testlerle doğrulanır.
 
 ## Yol haritası
 
@@ -100,10 +113,10 @@ Simülatör tarafında 123 otomatik test vardır. Fabrikanın ağ simülasyonu, 
 - ✅ Sanal kamera, İSG, yangın, fiziksel güvenlik
 - ✅ Kalite, uygunsuzluk, izlenebilirlik
 - ✅ Bakım, enerji, yardımcı tesisler, bina yönetimi, çevre
-- ⏳ Depo, iç lojistik, sevkiyat, tedarik ve sipariş
+- ✅ Depo, iç lojistik, sevkiyat ve kantar, tedarik, sipariş, planlama
 - ⏳ İnsan kaynakları, finans ve denetim uygunluğu
 - ⏳ OT ağı ve siber güvenlik
 - ⏳ Zaman makinesi, doğrulama ve yerel yapay zekâ asistanı
 - ⏳ İkinci fabrika, VR eğitim ve ISO 23247 eşleme belgesi
 
-Ekran görüntüleri 1600×900 çözünürlükte, simülatör gerçek zamanlı hızda çalışırken alınmıştır.
+Depo, filo, sevkiyat, tedarik, sipariş ve planlama ekranlarının görüntüleri henüz eklenmedi. Diğer ekran görüntüleri 1600×900 çözünürlükte, simülatör gerçek zamanlı hızda çalışırken alınmıştır.
