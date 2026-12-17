@@ -74,10 +74,18 @@ Bakım iş emirleri ve yedek parça stoğu, elektrik tek hat şeması ve güç k
 - **İç lojistik filosu:** 3 forklift ve 4 AGV. En yakın boşta araca görev atama, batarya ve şarj yönetimi, öncelikli (acil) görev, trafik ısı haritası, çarpışmaya yakın olaylar (araç–yaya, araç–araç).
 - **Sevkiyat ve kantar:** Gelen ve giden tırlar için randevu ve rampa atama, kantarda brüt–dara–net tartım ve beyanla karşılaştırma, aşırı yük ve kalibrasyon kayması, bekleme ücreti, irsaliye.
 
+![Depo](ekranlar/depo.png)
+![İç lojistik filosu](ekranlar/filo.png)
+![Sevkiyat ve kantar](ekranlar/sevkiyat.png)
+
 ### Tedarik, sipariş ve planlama
 - **Tedarik ve satın alma:** MRP ihtiyaç planı ve kapsama riski, satın alma siparişleri (belirli tutarın üzerinde onay, süresi dolunca otomatik yükselme, acil sipariş), tedarikçi puan kartı (zamanında teslim, kalite ppm, ödeme vadesi). Gelen kontrolde ppm'e göre lot reddi.
 - **Sipariş ve müşteri:** Müşteri segmentleri, kredi limiti ve onayı, teslim sözü, OTIF, ciro. Stoktan tahsis ve sevk; sipariş ilerlemesi üretimden canlı beslenir.
 - **Planlama ve çizelgeleme:** Kalan işler montaj hatlarına dizilir; hedef, segment ağırlıklı gecikmeyi en aza indirmektir. Çizelge kurgusal günlerle gösterilir, elle değiştirilebilir ve uygulanınca siparişlerin üretim sırasını belirler.
+
+![Tedarik ve satın alma](ekranlar/tedarik.png)
+![Sipariş ve müşteri](ekranlar/siparis.png)
+![Planlama ve çizelgeleme](ekranlar/planlama.png)
 
 ### SCADA, alarm ve platform
 Klasik HMI mimikleri ve sanal PLC etiketleri, ISA-18.2 uyumlu alarm yönetimi, senaryo enjektörü, MQTT veri ağacı ve geçmiş, denetim izi ve kullanıcılar.
@@ -119,4 +127,4 @@ Simülatör tarafında 137 otomatik test vardır. Fabrikanın ağ simülasyonu, 
 - ⏳ Zaman makinesi, doğrulama ve yerel yapay zekâ asistanı
 - ⏳ İkinci fabrika, VR eğitim ve ISO 23247 eşleme belgesi
 
-Depo, filo, sevkiyat, tedarik, sipariş ve planlama ekranlarının görüntüleri henüz eklenmedi. Diğer ekran görüntüleri 1600×900 çözünürlükte, simülatör gerçek zamanlı hızda çalışırken alınmıştır.
+Ekran görüntüleri 1600×900 çözünürlükte, simülatör gerçek zamanlı hızda çalışırken alınmıştır.
