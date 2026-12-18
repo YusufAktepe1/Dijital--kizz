@@ -97,6 +97,19 @@ Klasik HMI mimikleri ve sanal PLC etiketleri, ISA-18.2 uyumlu alarm yönetimi, s
 ![Denetim izi](ekranlar/denetim.png)
 ![Kullanıcılar ve kimlikler](ekranlar/kullanicilar.png)
 
+### İnsan, finans, uygunluk ve siber güvenlik
+- **İK ve vardiya, finans ve maliyet:** 14 günlük çizelge, yetkinlik matrisi, pompa başına maliyet ve yatırım senaryosu.
+- **Denetim ve uygunluk:** ISO 9001/14001/45001 maddeleri canlı kayıtlardan değerlendirilir.
+- **OT ağı:** IEC 62443 bölgeleri, kurgusal saldırı senaryoları ve müdahale; etkisi üretimde görülür.
+
+### Akıllı katman
+MES, KPI ve raporlar, senaryo laboratuvarı, dijital ikiz sağlığı ve zaman makinesi, Türkçe soruları canlı veriden yanıtlayan asistan.
+
+### Çoklu tesis ve eğitim
+- **İkinci fabrika:** aynı şablonlardan üretilir, aynı anda simüle edilir ve ana tesisle karşılaştırılır.
+- **Eğitim modu:** yatak arızası, pano yangını ve hava kaçağı senaryoları; güvenli çalışma sırası puanlanır. Fareyle ya da VR başlığıyla (WebXR) oynanacak biçimde yazılmıştır.
+- **ISO 23247:** referans mimari ve imalat öğeleri için öz değerlendirme eşlemesi.
+
 ## Teknoloji
 
 | Katman | Kullanılanlar |
@@ -110,7 +123,7 @@ Kullanılan her bileşen açık kaynaktır ve ücretsizdir; Docker ya da ayrı b
 
 ## Test
 
-Simülatör tarafında 137 otomatik test vardır. Fabrikanın ağ simülasyonu, parça korunumu, tahmin motoru, kestirimci bakım, kalite hesapları, güvenlik ve tesis çekirdekleri ile depo, sevkiyat, tedarik, sipariş ve planlama mantığı testlerle doğrulanır.
+Simülatör tarafında 172, eğitim kuralları için 6 otomatik test vardır. Fabrikanın ağ simülasyonu, parça korunumu, tahmin motoru, kestirimci bakım, kalite hesapları, güvenlik ve tesis çekirdekleri ile depo, sevkiyat, tedarik, sipariş ve planlama mantığı testlerle doğrulanır.
 
 ## Yol haritası
 
@@ -122,9 +135,9 @@ Simülatör tarafında 137 otomatik test vardır. Fabrikanın ağ simülasyonu, 
 - ✅ Kalite, uygunsuzluk, izlenebilirlik
 - ✅ Bakım, enerji, yardımcı tesisler, bina yönetimi, çevre
 - ✅ Depo, iç lojistik, sevkiyat ve kantar, tedarik, sipariş, planlama
-- ⏳ İnsan kaynakları, finans ve denetim uygunluğu
-- ⏳ OT ağı ve siber güvenlik
-- ⏳ Zaman makinesi, doğrulama ve yerel yapay zekâ asistanı
-- ⏳ İkinci fabrika, VR eğitim ve ISO 23247 eşleme belgesi
+- ✅ İnsan kaynakları, finans ve denetim uygunluğu
+- ✅ OT ağı ve siber güvenlik
+- ✅ Akıllı katman: MES, raporlar, zaman makinesi, asistan
+- ✅ İkinci fabrika, VR eğitim ve ISO 23247 eşleme belgesi
 
 Ekran görüntüleri 1600×900 çözünürlükte, simülatör gerçek zamanlı hızda çalışırken alınmıştır.
